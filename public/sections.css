@@ -36,3 +36,13 @@
   .pantry-list { grid-template-columns: 1fr; max-width: 540px; }
   .pantry-trio-grid { grid-template-columns: 1fr; }
 }
+
+.sample-menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); align-items: start; gap: clamp(15px, 3vw, 30px); }
+.sample-menu-list article { scroll-margin-block-start: 20px; }
+.sample-menu-list .mc-body { border-block: 1px solid var(--rule); padding-block: 14px; }
+.sample-menu-list .mc-sec + .mc-sec, .sample-menu-list .mc-dish + .mc-dish { margin-top: 12px; }
+.sample-menu-list .mc-label, .sample-menu-list .mc-kicker { font-weight: 600; color: var(--accent); }
+.sample-menu-list .mc-dish h3, .sample-menu-list .mc-add h3 { margin-block: 3px 1px; font-size: 1.15rem; }
+.sample-menu-list .mc-dish p { margin-block: 0; }
+.sample-menu-list .mc-price { font-weight: 600; color: var(--ink); }
+.sample-menu-actions { margin-block: 28px 54px; }
