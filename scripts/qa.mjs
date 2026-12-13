@@ -52,9 +52,17 @@ async function checkPortfolio(page, width) {
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), "Skip to content");
   await page.keyboard.press("Enter");
-  assert.equal(new URL(page.url()).hash, "#content");
+  await page.waitForURL(url => url.hash === "#content", { timeout: 5000 });
   await page.getByRole("link", { name: "Explore selected work" }).click();
-  assert.equal(new URL(page.url()).hash, "#work");
+  await page.waitForURL(url => url.hash === "#work", { timeout: 5000 });
+  const logo = page.locator("header .brand-logo");
+  await logo.evaluate(image => image.decode());
+  assert.match(await logo.getAttribute("src"), /sura-brand-logo\.avif$/);
+  const palette = await page.evaluate(() => ({
+    paper: getComputedStyle(document.body).backgroundColor,
+    hero: getComputedStyle(document.querySelector(".hero")).backgroundColor
+  }));
+  assert.deepEqual(palette, { paper: "rgb(237, 224, 212)", hero: "rgb(127, 85, 57)" });
 
   const cards = page.locator("#work .project");
   const visibleCards = page.locator("#work .project:visible");
@@ -157,7 +165,12 @@ async function checkSections(page, width) {
   await page.goto(linksUrl.href, { waitUntil: "load" });
   await page.getByRole("heading", { name: "Sura by Sana", exact: true }).waitFor();
   const links = page.getByRole("list", { name: "Sura by Sana links" });
-  assert.equal(await links.getByRole("link").count(), 6);
+  const profileLogo = page.locator(".link-heading img");
+  await profileLogo.evaluate(image => image.decode());
+  assert.match(await profileLogo.getAttribute("src"), /sura-brand-logo\.avif$/);
+  for (const [name, target] of [["Book a table", "../book/"], ["Sample menus", "../menus/"]]) {
+    assert.equal(await links.getByRole("link", { name: new RegExp(name) }).getAttribute("href"), target);
+  }
   assert.match(await links.getByRole("link", { name: /Portfolio/ }).getAttribute("href"), /index\.html$/);
   assert.match(await links.getByRole("link", { name: /Photo gallery/ }).getAttribute("href"), /#gallery$/);
   assert.match(await links.getByRole("link", { name: /Get in touch/ }).getAttribute("href"), /#contact$/);
@@ -173,6 +186,10 @@ async function checkSections(page, width) {
   await page.keyboard.press("Enter");
   assert.notEqual(await first.getAttribute("open"), null);
   assert.equal(await page.locator("form, [data-price]").count(), 0, "The pantry is a showcase");
+  assert.match(
+    await page.getByRole("link", { name: /Request a sauce order/ }).getAttribute("href"),
+    /^https:\/\/docs\.google\.com\/forms\/d\/e\/[^/]+\/viewform$/
+  );
   for (const photo of await page.locator("main img").all()) {
     await photo.scrollIntoViewIfNeeded();
     await photo.evaluate(element => element.decode());
@@ -180,7 +197,19 @@ async function checkSections(page, width) {
     assert(await photo.getAttribute("alt"));
   }
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  console.log(`PASS ${width}px links page, pantry navigation, photos and serving notes`);
+  const base = new URL(".", entry);
+  await page.goto(new URL("book/index.html", base).href, { waitUntil: "load" });
+  await page.getByRole("heading", { name: "Book a table", exact: true }).waitFor();
+  assert.match(
+    await page.getByRole("link", { name: "Open the booking form" }).getAttribute("href"),
+    /^https:\/\/docs\.google\.com\/forms\/d\/e\/[^/]+\/viewform$/
+  );
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.goto(new URL("menus/index.html", base).href, { waitUntil: "load" });
+  await page.getByRole("heading", { name: "Sample menus", exact: true }).waitFor();
+  assert.equal(await page.locator(".sample-menu-list article").count(), 3);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  console.log(`PASS ${width}px links, gallery branding, pantry, booking and sample menus`);
 }
 
 try {
