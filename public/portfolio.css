@@ -135,3 +135,12 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-o
 .photo-position { color: #e5d2c3; min-width: 66px; text-align: center; font-size: .83rem; }
 @media (max-width: 760px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 13px; } }
 @media (prefers-reduced-motion: reduce) { .photo-card img { transition: none; } }
+
+.photo-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+.photo-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-filter button { background: transparent; border: 1px solid var(--rule); color: var(--ink); cursor: pointer; padding: 8px 13px; min-height: 44px; font: 600 .86rem/1.25 var(--text); }
+.photo-filter button:hover, .photo-filter button[aria-pressed="true"] { background: var(--dark); border-color: var(--dark); color: var(--paper); }
+.photo-filter button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.photo-results { margin: 0; font-size: .84rem; color: var(--quiet); }
+.photo-source { display: block; color: var(--quiet); font-size: .74rem; margin-top: 5px; }
+.photo-viewer button:disabled { opacity: .5; cursor: default; }

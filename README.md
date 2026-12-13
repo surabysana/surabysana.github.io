@@ -4,7 +4,7 @@ Sana Quidwai’s personal culinary portfolio and an archive of selected projects
 
 ## Development
 
-The site lives in `public/`. Open `public/index.html` to preview it locally. All project cards remain visible with JavaScript disabled. JavaScript adds the category filter and keyboard-accessible gallery viewer. Project notes use native HTML disclosures, and the gallery thumbnails link to each photograph if JavaScript is disabled.
+The site lives in `public/`. Open `public/index.html` to preview it locally. Project notes use native HTML disclosures. JavaScript adds project and gallery filters plus a keyboard-accessible photo viewer. All cards remain visible with JavaScript disabled, and gallery thumbnails link to the individual photos.
 
 The smoke tests use Node 24 and Playwright 1.62.1.
 

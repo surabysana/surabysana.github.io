@@ -87,17 +87,36 @@ async function checkPortfolio(page, width) {
   if (runInteractive && (width === 390 || width === 1440)) {
     const gallery = page.locator("#gallery");
     const photos = gallery.locator("[data-gallery-link]");
-    assert.equal(await photos.count(), 8);
+    const controls = gallery.getByRole("group", { name: "Filter gallery photos" });
+    const visible = gallery.locator("figure.photo-card:visible");
+    assert.equal(await photos.count(), 16);
+    assert.equal(await gallery.locator(".photo-source time").count(), 8);
+    for (const [name, expected] of [["Plated food", 7], ["Kitchen practice", 5], ["Ingredients", 3], ["Table settings", 1]]) {
+      const button = controls.getByRole("button", { name, exact: true });
+      await button.click();
+      assert.equal(await visible.count(), expected);
+      assert.equal(await button.getAttribute("aria-pressed"), "true");
+    }
+    const single = visible.first().locator("[data-gallery-link]");
+    await single.click();
+    const viewer = page.getByRole("dialog", { name: "Photo gallery" });
+    await viewer.waitFor();
+    assert.match(await viewer.getByRole("status").textContent(), /Photo 1 of 1/);
+    assert(await viewer.getByRole("button", { name: "Next", exact: true }).isDisabled());
+    await page.keyboard.press("Escape");
+    await viewer.waitFor({ state: "hidden" });
+    assert(await single.evaluate(link => link === document.activeElement));
+    await controls.getByRole("button", { name: "All photos", exact: true }).click();
+    assert.equal(await visible.count(), 16);
     const first = photos.first();
     await first.focus();
     await page.keyboard.press("Enter");
-    const viewer = page.getByRole("dialog", { name: "Photo gallery" });
     await viewer.waitFor();
-    assert.match(await viewer.getByRole("status").textContent(), /Photo 1 of 8/);
+    assert.match(await viewer.getByRole("status").textContent(), /Photo 1 of 16/);
     await page.keyboard.press("ArrowRight");
-    assert.match(await viewer.getByRole("status").textContent(), /Photo 2 of 8/);
+    assert.match(await viewer.getByRole("status").textContent(), /Photo 2 of 16/);
     await viewer.getByRole("button", { name: "Previous", exact: true }).click();
-    assert.match(await viewer.getByRole("status").textContent(), /Photo 1 of 8/);
+    assert.match(await viewer.getByRole("status").textContent(), /Photo 1 of 16/);
     await page.keyboard.press("Escape");
     await viewer.waitFor({ state: "hidden" });
     assert(await first.evaluate(link => link === document.activeElement));
@@ -159,6 +178,8 @@ try {
       const cards = page.locator("#work .project:visible");
       assert.equal(await cards.count(), 4);
       assert.equal(await page.getByRole("group", { name: "Filter projects" }).count(), 0);
+      assert.equal(await page.getByRole("group", { name: "Filter gallery photos" }).count(), 0);
+      assert.equal(await page.locator("#gallery [data-gallery-link]:visible").count(), 16);
       const details = cards.first().locator("details").first();
       await details.locator("summary").click();
       assert.notEqual(await details.getAttribute("open"), null);

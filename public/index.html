@@ -10,11 +10,11 @@
   <meta property="og:description" content="Selected culinary projects, menus and notes from Sana Quidwai.">
   <meta property="og:image" content="https://surabysana.github.io/images/sana-plating-portrait.jpg">
   <title>Sura by Sana | Sana Quidwai’s Culinary Portfolio</title>
-  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="portfolio.css?v=instagram-gallery-1">
   <script src="contact-config.js?v=portfolio-contact-1" defer></script>
   <script src="contact.js?v=portfolio-contact-1" defer></script>
   <script src="projects.js" defer></script>
-  <script src="gallery.js" defer></script>
+  <script src="gallery.js?v=instagram-gallery-1" defer></script>
 </head>
 <body class="story">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -92,36 +92,78 @@
     <section class="gallery-section content-width" id="gallery" aria-labelledby="gallery-title">
       <div class="section-intro"><p class="meta">From the kitchen</p><h2 id="gallery-title">Photo gallery</h2></div>
       <p class="gallery-intro">A closer look at plates, ingredients and the work that goes into a shared table.</p>
+      <div class="photo-controls" hidden>
+        <div class="photo-filter" role="group" aria-label="Filter gallery photos">
+          <button type="button" data-photo-filter="all" aria-pressed="true">All photos</button>
+          <button type="button" data-photo-filter="food" aria-pressed="false">Plated food</button>
+          <button type="button" data-photo-filter="kitchen" aria-pressed="false">Kitchen practice</button>
+          <button type="button" data-photo-filter="ingredients" aria-pressed="false">Ingredients</button>
+          <button type="button" data-photo-filter="table" aria-pressed="false">Table settings</button>
+        </div>
+        <p class="photo-results" role="status" aria-live="polite">16 photos</p>
+      </div>
       <div class="photo-grid">
-        <figure class="photo-card">
+        <figure class="photo-card" data-photo-group="food">
+          <a href="images/ig-layered-bite.jpg" data-gallery-link aria-label="View photo: A bite built in layers"><img src="images/ig-layered-bite.jpg" alt="A crumb-coated bite beneath a folded dark-red garnish and a thin crisp." loading="lazy" decoding="async" width="1440" height="959"></a>
+          <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>A bite built in layers</span><small class="photo-source">Instagram · <time datetime="2023-09-14">2023-09-14</time></small></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo-group="ingredients">
+          <a href="images/ig-white-blossom.jpg" data-gallery-link aria-label="View photo: A closer look at a green stem"><img src="images/ig-white-blossom.jpg" alt="A hand holds a small white flower over green stems." loading="lazy" decoding="async" width="1080" height="1350"></a>
+          <figcaption><span class="photo-kind">Ingredients</span><span class="photo-caption" data-caption>A closer look at a green stem</span><small class="photo-source">Instagram · <time datetime="2025-05-09">2025-05-09</time></small></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo-group="kitchen">
+          <a href="images/ig-outdoor-wood-fire.jpg" data-gallery-link aria-label="View photo: Cooking over a wood fire"><img src="images/ig-outdoor-wood-fire.jpg" alt="A black pan bubbles over an outdoor wood fire." loading="lazy" decoding="async" width="1440" height="1440"></a>
+          <figcaption><span class="photo-kind">Kitchen practice</span><span class="photo-caption" data-caption>Cooking over a wood fire</span><small class="photo-source">Instagram · <time datetime="2023-10-24">2023-10-24</time></small></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo-group="food">
+          <a href="images/ig-golden-sauce.jpg" data-gallery-link aria-label="View photo: Golden sauce and fresh garnishes"><img src="images/ig-golden-sauce.jpg" alt="A seared portion with pale flowers and herbs sits in golden sauce." loading="lazy" decoding="async" width="1440" height="756"></a>
+          <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Golden sauce and fresh garnishes</span><small class="photo-source">Instagram · <time datetime="2024-08-05">2024-08-05</time></small></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo-group="ingredients">
+          <a href="images/ig-sacks-of-dried-ingredients.jpg" data-gallery-link aria-label="View photo: Four sacks of dried ingredients"><img src="images/ig-sacks-of-dried-ingredients.jpg" alt="Four open sacks hold pale and brown round dried ingredients." loading="lazy" decoding="async" width="1440" height="1440"></a>
+          <figcaption><span class="photo-kind">Ingredients</span><span class="photo-caption" data-caption>Four sacks of dried ingredients</span><small class="photo-source">Instagram · <time datetime="2023-10-19">2023-10-19</time></small></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo-group="kitchen">
+          <a href="images/ig-finishing-leaf-wrapped-plates.jpg" data-gallery-link aria-label="View photo: Finishing the leaf-wrapped plates"><img src="images/ig-finishing-leaf-wrapped-plates.jpg" alt="Hands finish a leaf-wrapped serving beside small white bowls." loading="lazy" decoding="async" width="1440" height="959"></a>
+          <figcaption><span class="photo-kind">Kitchen practice</span><span class="photo-caption" data-caption>Finishing the leaf-wrapped plates</span><small class="photo-source">Instagram · <time datetime="2023-09-24">2023-09-24</time></small></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo-group="food">
+          <a href="images/ig-leaf-and-yellow-petals.jpg" data-gallery-link aria-label="View photo: A leaf dressed with yellow petals"><img src="images/ig-leaf-and-yellow-petals.jpg" alt="A green leaf in a ceramic bowl is topped with yellow petals and a dark garnish." loading="lazy" decoding="async" width="1440" height="984"></a>
+          <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>A leaf dressed with yellow petals</span><small class="photo-source">Instagram · <time datetime="2024-04-18">2024-04-18</time></small></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo-group="table">
+          <a href="images/ig-table-before-guests.jpg" data-gallery-link aria-label="View photo: Before guests arrive"><img src="images/ig-table-before-guests.jpg" alt="A long table is set with pale green place settings, copper cups and a flower in a tall glass vase." loading="lazy" decoding="async" width="1440" height="1043"></a>
+          <figcaption><span class="photo-kind">Table settings</span><span class="photo-caption" data-caption>Before guests arrive</span><small class="photo-source">Instagram · <time datetime="2023-09-13">2023-09-13</time></small></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo-group="food">
           <a href="images/dishes-overhead.jpg" data-gallery-link aria-label="View photo: Charred corn and contrasting textures"><img src="images/dishes-overhead.jpg" alt="Overhead view of three plates with charred corn, grains, greens and a crisp garnish" loading="lazy" decoding="async" width="800" height="600"></a>
           <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Charred corn and contrasting textures</span></figcaption>
         </figure>
-        <figure class="photo-card">
+        <figure class="photo-card" data-photo-group="food">
           <a href="images/g-lace-row.jpg" data-gallery-link aria-label="View photo: Lace garnishes and bright pickles"><img src="images/g-lace-row.jpg" alt="Lace-topped bites with bright pickles on scalloped plates" loading="lazy" decoding="async" width="800" height="600"></a>
           <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Lace garnishes and bright pickles</span></figcaption>
         </figure>
-        <figure class="photo-card">
+        <figure class="photo-card" data-photo-group="food">
           <a href="images/g-corn-soup.jpg" data-gallery-link aria-label="View photo: Soup and charred corn"><img src="images/g-corn-soup.jpg" alt="A bowl of creamy soup beside a charred corn cob" loading="lazy" decoding="async" width="800" height="600"></a>
           <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Soup and charred corn</span></figcaption>
         </figure>
-        <figure class="photo-card">
+        <figure class="photo-card" data-photo-group="food">
           <a href="images/g-lollipop-overhead.jpg" data-gallery-link aria-label="View photo: Golden crust, sauce and herbs"><img src="images/g-lollipop-overhead.jpg" alt="Golden crumbed bites in scalloped bowls with pale sauce and herbs" loading="lazy" decoding="async" width="800" height="600"></a>
           <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Golden crust, sauce and herbs</span></figcaption>
         </figure>
-        <figure class="photo-card">
+        <figure class="photo-card" data-photo-group="kitchen">
           <a href="images/g-lollipop-plating.jpg" data-gallery-link aria-label="View photo: Finishing each bowl"><img src="images/g-lollipop-plating.jpg" alt="Hands arranging a garnish above golden crumbed bites in bowls" loading="lazy" decoding="async" width="800" height="600"></a>
           <figcaption><span class="photo-kind">Kitchen practice</span><span class="photo-caption" data-caption>Finishing each bowl</span></figcaption>
         </figure>
-        <figure class="photo-card">
+        <figure class="photo-card" data-photo-group="kitchen">
           <a href="images/sana-plating-lamb.jpg" data-gallery-link aria-label="View photo: Plating at the kitchen pass"><img src="images/sana-plating-lamb.jpg" alt="Hands arranging portions in terracotta bowls" loading="lazy" decoding="async" width="800" height="600"></a>
           <figcaption><span class="photo-kind">Kitchen practice</span><span class="photo-caption" data-caption>Plating at the kitchen pass</span></figcaption>
         </figure>
-        <figure class="photo-card">
+        <figure class="photo-card" data-photo-group="kitchen">
           <a href="images/sana-mandi.jpg" data-gallery-link aria-label="View photo: Preparing a platter to share"><img src="images/sana-mandi.jpg" alt="Sana working over a large platter of rice" loading="lazy" decoding="async" width="800" height="600"></a>
           <figcaption><span class="photo-kind">Kitchen practice</span><span class="photo-caption" data-caption>Preparing a platter to share</span></figcaption>
         </figure>
-        <figure class="photo-card">
+        <figure class="photo-card" data-photo-group="ingredients">
           <a href="images/spice-blend.jpg" data-gallery-link aria-label="View photo: Dried chillies and whole spices"><img src="images/spice-blend.jpg" alt="A close-up of dried chillies, leaves and whole spices" loading="lazy" decoding="async" width="800" height="600"></a>
           <figcaption><span class="photo-kind">Ingredients</span><span class="photo-caption" data-caption>Dried chillies and whole spices</span></figcaption>
         </figure>
