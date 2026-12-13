@@ -1,11 +1,14 @@
 :root {
   color-scheme: light;
-  --paper: #f7f3ec;
-  --ink: #2b211d;
-  --quiet: #66554b;
-  --rule: #d9cbbc;
-  --accent: #8b4e37;
-  --dark: #30231f;
+  --paper: #EDE0D4;
+  --surface: color-mix(in srgb, var(--paper) 88%, var(--dark));
+  --surface-light: color-mix(in srgb, var(--paper) 72%, white);
+  --ink: #2B211D;
+  --quiet: color-mix(in srgb, var(--dark) 70%, var(--ink));
+  --rule: color-mix(in srgb, var(--paper) 69%, var(--dark));
+  --accent: var(--dark);
+  --dark: #7F5539;
+  --dark-hover: color-mix(in srgb, var(--dark) 93%, white);
   --display: "Bodoni Moda", Didot, Georgia, serif;
   --text: "Instrument Sans", Arial, sans-serif;
 }
@@ -24,8 +27,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .skip-link:focus { transform: none; }
 .content-width { width: min(1120px, calc(100% - 72px)); margin-inline: auto; }
 .site-header { background: var(--paper); min-height: 76px; padding: 14px clamp(24px, 5vw, 80px); display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid var(--rule); }
-.wordmark { font: 2rem/.95 var(--display); text-decoration: none; letter-spacing: -.06em; white-space: nowrap; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--dark); font: 2rem/.95 var(--display); text-decoration: none; letter-spacing: -.06em; white-space: nowrap; }
 .wordmark em { font-size: .66em; }
+.brand-logo { width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; }
 nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 3vw, 34px); font-size: .9rem; }
 nav a { text-decoration: none; }
 nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: .22em; }
@@ -34,10 +38,10 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-o
 .hero-image { min-width: 0; max-height: 740px; }
 .hero-image img { object-position: center 38%; }
 .meta { display: block; color: var(--accent); font-size: .74rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; margin: 0 0 16px; line-height: 1.35; }
-.hero .meta { color: #edc4aa; margin-bottom: 23px; }
-.lede { color: #eaded1; font-size: clamp(1rem, 1.65vw, 1.28rem); max-width: 32ch; margin: 25px 0 30px; }
+.hero .meta { color: var(--paper); margin-bottom: 23px; }
+.lede { color: var(--paper); font-size: clamp(1rem, 1.65vw, 1.28rem); max-width: 32ch; margin: 25px 0 30px; }
 .primary { padding: 12px 16px; display: inline-flex; align-items: center; gap: 20px; text-decoration: none; background: var(--paper); color: var(--ink); font-size: .9rem; font-weight: 600; }
-.primary:hover { background: #fff; }
+.primary:hover { background: var(--surface-light); }
 .work { padding-block: clamp(56px, 8vw, 102px); }
 .section-intro { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); margin-bottom: 36px; }
 .section-intro .meta { margin: 0; }
@@ -48,7 +52,7 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-o
 .project-copy p:not(.meta) { color: var(--quiet); margin: 10px 0 12px; max-width: 55ch; }
 .text-link { text-underline-offset: .24em; text-decoration-thickness: 1px; font-weight: 600; font-size: .9rem; }
 .text-link:hover { color: var(--accent); }
-.about { background: #e9dfd2; padding-block: clamp(48px, 7vw, 92px); }
+.about { background: var(--surface); padding-block: clamp(48px, 7vw, 92px); }
 .about-inner { display: grid; grid-template-columns: .75fr 1fr; align-items: center; gap: clamp(30px, 8vw, 96px); }
 .about-photo { aspect-ratio: .96; }
 .about-copy p:not(.meta) { max-width: 48ch; margin: 20px 0; }
@@ -66,7 +70,8 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-o
 @media (max-width: 760px) {
   .content-width { width: calc(100% - 40px); }
   .site-header { min-height: 68px; padding-inline: 20px; }
-  .wordmark { font-size: 1.76rem; }
+  .wordmark { font-size: 1.76rem; gap: 7px; }
+  .brand-logo { width: 34px; height: 34px; }
   nav { font-size: .82rem; }
   .hero, .projects .hero, .about-inner, .contact { grid-template-columns: 1fr; min-height: 0; }
   .hero-copy, .projects .hero-copy { padding: 48px 24px 46px; }
@@ -132,7 +137,7 @@ nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-o
 .photo-viewer figcaption { margin-top: 10px; line-height: 1.45; }
 .photo-viewer button { background: transparent; color: inherit; border: 1px solid var(--rule); font: 600 .88rem/1.2 var(--text); padding: 8px 12px; min-height: 44px; cursor: pointer; }
 .photo-viewer button:hover, .photo-viewer button:focus-visible { background: var(--paper); color: var(--ink); }
-.photo-position { color: #e5d2c3; min-width: 66px; text-align: center; font-size: .83rem; }
+.photo-position { color: var(--paper); min-width: 66px; text-align: center; font-size: .83rem; }
 @media (max-width: 760px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 13px; } }
 @media (prefers-reduced-motion: reduce) { .photo-card img { transition: none; } }
 
