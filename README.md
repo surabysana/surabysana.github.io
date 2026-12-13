@@ -4,7 +4,7 @@ Sana Quidwai’s personal culinary portfolio and an archive of selected projects
 
 ## Development
 
-The site lives in `public/`. Open `public/index.html` to preview it locally. All project cards remain visible with JavaScript disabled. JavaScript adds the category filter, and the project notes use native HTML disclosures.
+The site lives in `public/`. Open `public/index.html` to preview it locally. All project cards remain visible with JavaScript disabled. JavaScript adds the category filter and keyboard-accessible gallery viewer. Project notes use native HTML disclosures, and the gallery thumbnails link to each photograph if JavaScript is disabled.
 
 The smoke tests use Node 24 and Playwright 1.62.1.
 
@@ -18,4 +18,4 @@ Pull requests run the checks without deploying. A successful run on `main` uploa
 
 ## Correspondence
 
-Email remains available in the site footer section. To enable the optional form, set `window.suraContactForm` in `public/contact-config.js` to the verified public Google Forms responder URL. Keep the response spreadsheet, any editor URLs and authentication information private. The form loads only after a visitor chooses to open it.
+Email remains available in the contact section. The public responder address in `public/contact-config.js` opens the Google Form for portfolio correspondence. The form loads only after a visitor chooses to open it. Keep the response spreadsheet, editor URLs and authentication information private.

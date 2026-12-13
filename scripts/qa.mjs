@@ -37,6 +37,7 @@ async function checkPortfolio(page, width) {
   assert.match(await page.title(), /Sura by Sana/i);
   assert.equal(await page.locator("main h1").count(), 1);
   assert.equal(await page.locator(`a[href="${email}"]`).count(), 1);
+  assert.equal(await page.locator("[data-contact-form] iframe").count(), 0);
   const structure = await page.evaluate(() => ({
     css: document.styleSheets.length,
     horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth,
@@ -82,6 +83,24 @@ async function checkPortfolio(page, width) {
     await image.evaluate(element => element.decode());
     assert(await image.evaluate(element => element.complete && element.naturalWidth > 0), "A visible image failed to decode");
     assert.notEqual(await image.getAttribute("alt"), null, "Every visible image needs an alt attribute");
+  }
+  if (runInteractive && (width === 390 || width === 1440)) {
+    const gallery = page.locator("#gallery");
+    const photos = gallery.locator("[data-gallery-link]");
+    assert.equal(await photos.count(), 8);
+    const first = photos.first();
+    await first.focus();
+    await page.keyboard.press("Enter");
+    const viewer = page.getByRole("dialog", { name: "Photo gallery" });
+    await viewer.waitFor();
+    assert.match(await viewer.getByRole("status").textContent(), /Photo 1 of 8/);
+    await page.keyboard.press("ArrowRight");
+    assert.match(await viewer.getByRole("status").textContent(), /Photo 2 of 8/);
+    await viewer.getByRole("button", { name: "Previous", exact: true }).click();
+    assert.match(await viewer.getByRole("status").textContent(), /Photo 1 of 8/);
+    await page.keyboard.press("Escape");
+    await viewer.waitFor({ state: "hidden" });
+    assert(await first.evaluate(link => link === document.activeElement));
   }
   assert.deepEqual(pageErrors, []);
   assert.deepEqual(ownHttpErrors, []);

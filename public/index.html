@@ -14,13 +14,14 @@
   <script src="contact-config.js" defer></script>
   <script src="contact.js" defer></script>
   <script src="projects.js" defer></script>
+  <script src="gallery.js" defer></script>
 </head>
 <body class="story">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="./" aria-label="Sura by Sana home">Sura <em>by Sana</em></a>
     <nav aria-label="Main navigation">
-      <a href="#work">Selected work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#work">Selected work</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
   </header>
   <main id="content">
@@ -87,6 +88,55 @@
         </article>
       </div>
     </section>
+
+    <section class="gallery-section content-width" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-intro"><p class="meta">From the kitchen</p><h2 id="gallery-title">Photo gallery</h2></div>
+      <p class="gallery-intro">A closer look at plates, ingredients and the work that goes into a shared table.</p>
+      <div class="photo-grid">
+        <figure class="photo-card">
+          <a href="images/dishes-overhead.jpg" data-gallery-link aria-label="View photo: Charred corn and contrasting textures"><img src="images/dishes-overhead.jpg" alt="Overhead view of three plates with charred corn, grains, greens and a crisp garnish" loading="lazy" decoding="async" width="800" height="600"></a>
+          <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Charred corn and contrasting textures</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="images/g-lace-row.jpg" data-gallery-link aria-label="View photo: Lace garnishes and bright pickles"><img src="images/g-lace-row.jpg" alt="Lace-topped bites with bright pickles on scalloped plates" loading="lazy" decoding="async" width="800" height="600"></a>
+          <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Lace garnishes and bright pickles</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="images/g-corn-soup.jpg" data-gallery-link aria-label="View photo: Soup and charred corn"><img src="images/g-corn-soup.jpg" alt="A bowl of creamy soup beside a charred corn cob" loading="lazy" decoding="async" width="800" height="600"></a>
+          <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Soup and charred corn</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="images/g-lollipop-overhead.jpg" data-gallery-link aria-label="View photo: Golden crust, sauce and herbs"><img src="images/g-lollipop-overhead.jpg" alt="Golden crumbed bites in scalloped bowls with pale sauce and herbs" loading="lazy" decoding="async" width="800" height="600"></a>
+          <figcaption><span class="photo-kind">Plated food</span><span class="photo-caption" data-caption>Golden crust, sauce and herbs</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="images/g-lollipop-plating.jpg" data-gallery-link aria-label="View photo: Finishing each bowl"><img src="images/g-lollipop-plating.jpg" alt="Hands arranging a garnish above golden crumbed bites in bowls" loading="lazy" decoding="async" width="800" height="600"></a>
+          <figcaption><span class="photo-kind">Kitchen practice</span><span class="photo-caption" data-caption>Finishing each bowl</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="images/sana-plating-lamb.jpg" data-gallery-link aria-label="View photo: Plating at the kitchen pass"><img src="images/sana-plating-lamb.jpg" alt="Hands arranging portions in terracotta bowls" loading="lazy" decoding="async" width="800" height="600"></a>
+          <figcaption><span class="photo-kind">Kitchen practice</span><span class="photo-caption" data-caption>Plating at the kitchen pass</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="images/sana-mandi.jpg" data-gallery-link aria-label="View photo: Preparing a platter to share"><img src="images/sana-mandi.jpg" alt="Sana working over a large platter of rice" loading="lazy" decoding="async" width="800" height="600"></a>
+          <figcaption><span class="photo-kind">Kitchen practice</span><span class="photo-caption" data-caption>Preparing a platter to share</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <a href="images/spice-blend.jpg" data-gallery-link aria-label="View photo: Dried chillies and whole spices"><img src="images/spice-blend.jpg" alt="A close-up of dried chillies, leaves and whole spices" loading="lazy" decoding="async" width="800" height="600"></a>
+          <figcaption><span class="photo-kind">Ingredients</span><span class="photo-caption" data-caption>Dried chillies and whole spices</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-viewer-title">
+      <div class="photo-viewer-header"><h2 id="photo-viewer-title">Photo gallery</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+      <figure><img alt=""><figcaption data-photo-caption></figcaption></figure>
+      <div class="photo-viewer-nav">
+        <button type="button" data-photo-prev>Previous</button>
+        <span class="photo-position" data-photo-position role="status" aria-live="polite"></span>
+        <button type="button" data-photo-next>Next</button>
+      </div>
+    </dialog>
 
     <section id="about" class="about" aria-labelledby="about-title">
       <div class="about-inner content-width">
