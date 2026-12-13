@@ -152,6 +152,37 @@ async function checkContact(page, configuredUrl, isAllowed) {
   }
 }
 
+async function checkSections(page, width) {
+  const linksUrl = new URL("links/index.html", new URL(".", entry));
+  await page.goto(linksUrl.href, { waitUntil: "load" });
+  await page.getByRole("heading", { name: "Sura by Sana", exact: true }).waitFor();
+  const links = page.getByRole("list", { name: "Sura by Sana links" });
+  assert.equal(await links.getByRole("link").count(), 6);
+  assert.match(await links.getByRole("link", { name: /Portfolio/ }).getAttribute("href"), /index\.html$/);
+  assert.match(await links.getByRole("link", { name: /Photo gallery/ }).getAttribute("href"), /#gallery$/);
+  assert.match(await links.getByRole("link", { name: /Get in touch/ }).getAttribute("href"), /#contact$/);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await links.getByRole("link", { name: /The pantry/ }).click();
+  await page.getByRole("heading", { name: "The pantry", exact: true }).waitFor();
+  assert.equal(await page.locator(".pantry-card").count(), 3);
+  for (const heading of ["Chili pickle", "Green parsley sauce", "Tamarind sauce"]) {
+    assert.equal(await page.getByRole("heading", { name: heading, exact: true }).count(), 1);
+  }
+  const first = page.locator(".pantry-card details").first();
+  await first.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  assert.notEqual(await first.getAttribute("open"), null);
+  assert.equal(await page.locator("form, [data-price]").count(), 0, "The pantry is a showcase");
+  for (const photo of await page.locator("main img").all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await photo.evaluate(element => element.decode());
+    assert(await photo.evaluate(element => element.naturalWidth > 0));
+    assert(await photo.getAttribute("alt"));
+  }
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  console.log(`PASS ${width}px links page, pantry navigation, photos and serving notes`);
+}
+
 try {
   for (const width of viewports) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
@@ -167,6 +198,14 @@ try {
     try {
       await checkContact(page, url, allowed);
       console.log(`PASS correspondence ${allowed ? "fixture" : "invalid URL handling"}`);
+    } finally {
+      await page.close();
+    }
+  }
+  for (const width of [320, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    try {
+      await checkSections(page, width);
     } finally {
       await page.close();
     }
